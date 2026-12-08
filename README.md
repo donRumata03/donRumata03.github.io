@@ -23,7 +23,7 @@ The original two-page CV is in `assets/vladimir-latypov-cv.pdf`. Its SHA256 is `
 
 Research and career content are based on the supplied CV and verified sources for the two SMILES projects. SMILES 2025 links to a public proceedings PDF; SMILES 2026 FlowDraft links to Skoltech's award announcement, not to a public paper. Personal interests, the book and teaching links were provided or explicitly approved by the owner. Unpublished research details, private notes and other people's contact information are not included. The VPN Lab entry points to a currently private GitHub repository; a public release must remove credentials and sensitive configuration from the working tree AND commit history.
 
-Palette and system-font choices are inspired by Kirill Neklyudov's site, https://necludov.github.io/. The layout and implementation are original. No font files are distributed. The portrait is the owner's GitHub profile image; if the external service is temporarily unavailable a monogram is displayed.
+The initial layout was inspired by Kirill Neklyudov's site, https://necludov.github.io/. The December 2026 editorial redesign takes inspiration from the typography, warm palette and project storytelling of Andrei Filatov's site, https://anvilarth.github.io/. The CSS, page layout and abstract SVG project covers are original; the illustrations are decorative, not actual research results. Inter, Literata and JetBrains Mono are loaded via Google Fonts with system fallbacks. No font files are distributed. The portrait is the owner's GitHub profile image; if the external service is temporarily unavailable a monogram is displayed.
 
 ## Search readiness
 
