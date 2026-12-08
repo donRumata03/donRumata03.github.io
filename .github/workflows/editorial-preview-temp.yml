@@ -1,0 +1,101 @@
+name: Regenerate and preview editorial redesign
+on:
+  push:
+    branches: [editorial-redesign-20261209]
+    paths:
+      - scripts/build.py
+      - assets/style.css
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial-redesign-20261209
+          fetch-depth: 0
+      - name: Build and verify unchanged content
+        run: |
+          python3 scripts/build.py
+          python3 scripts/check.py
+          git diff --exit-code f2f6a1b791c40a32eddd394b0a0f6dc692c5bcd0 -- content.json assets/vladimir-latypov-cv.pdf robots.txt sitemap.txt googlede67538d40a192f7.html yandex_0c112e57d2ceb692.html
+          python3 - <<'PY'
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, subprocess
+          class Visible(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.parts=[]
+                  self.skip=0
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('script','style'): self.skip+=1
+              def handle_endtag(self,tag):
+                  if tag in ('script','style'): self.skip-=1
+              def handle_data(self,data):
+                  d=' '.join(data.split())
+                  if not self.skip and d and not re.match(r'^0[1-9] / ', d):
+                      self.parts.append(d)
+          for path in ('index.html','ru/index.html'):
+              old=Visible();old.feed(subprocess.check_output(['git','show','f2f6a1b791c40a32eddd394b0a0f6dc692c5bcd0:'+path],text=True))
+              new=Visible();new.feed(Path(path).read_text())
+              missing=Counter(old.parts)-Counter(new.parts)
+              assert not missing, f'Visible text changed: {len(missing)} fragments in {path}'
+              print('PASS unchanged visible text:',path)
+          PY
+      - name: Commit generated HTML
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html ru/index.html sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m 'Regenerate bilingual pages for editorial redesign'
+            git push origin HEAD:editorial-redesign-20261209
+          fi
+      - name: Browser preview
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install chromium
+          python3 -m http.server 8765 > /tmp/site-preview.log 2>&1 &
+          python3 - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import urllib.request,time
+          for _ in range(20):
+              try:
+                  urllib.request.urlopen('http://127.0.0.1:8765/').close()
+                  break
+              except OSError: time.sleep(.25)
+          out=Path('/tmp/previews');out.mkdir(exist_ok=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              for lang,url in [('en','/'),('ru','/ru/')]:
+                  for scheme in ('light','dark'):
+                      for width in (320,390,768,1440):
+                          page=browser.new_page(viewport={'width':width,'height':1000},color_scheme=scheme,device_scale_factor=1)
+                          errors=[]
+                          page.on('pageerror',lambda exc: errors.append(str(exc)))
+                          page.goto('http://127.0.0.1:8765'+url,wait_until='domcontentloaded')
+                          page.locator('#projects').wait_for()
+                          page.evaluate('document.fonts.ready')
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'overflow {lang} {scheme} {width}'
+                          assert page.locator('.project-art').count()==6
+                          assert not errors,errors
+                          assert page.locator('.theme-toggle').is_visible()
+                          if width in (390,1440):
+                              page.screenshot(path=str(out/f'{lang}-{scheme}-{width}-top.png'),animations='disabled')
+                              page.locator('#projects').scroll_into_view_if_needed()
+                              page.screenshot(path=str(out/f'{lang}-{scheme}-{width}-projects.png'),animations='disabled')
+                          page.locator('.theme-toggle').click()
+                          assert page.locator('html').get_attribute('data-theme')==('dark' if scheme=='light' else 'light')
+                          page.close()
+                          print(f'PASS {lang} {scheme} {width}px')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-redesign-previews
+          path: /tmp/previews
+          retention-days: 7

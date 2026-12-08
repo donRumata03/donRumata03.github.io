@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
+ART_IDS={x.attrib['id'] for x in ET.parse(ROOT/'assets/project-art.svg').getroot() if 'id' in x.attrib}
 DATA=json.loads((ROOT/'content.json').read_text(encoding='utf-8'))
 class Page(HTMLParser):
  def __init__(self):
@@ -16,13 +17,15 @@ class Page(HTMLParser):
   if tag=='html':self.lang=a.get('lang')
   if tag=='h1':self.h1+=1
   if a.get('id'):self.ids.append(a['id'])
-  if tag in ('a','link','script','img') and (a.get('href') or a.get('src')):self.refs.append(a.get('href') or a['src'])
+  if tag in ('a','link','script','img','use') and (a.get('href') or a.get('src')):self.refs.append(a.get('href') or a['src'])
   if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
   if tag=='link' and a.get('rel')=='alternate':self.alternates.append(a.get('hreflang'))
 for filename,lang in [('index.html','en'),('ru/index.html','ru')]:
  file=ROOT/filename;text=file.read_text(encoding='utf-8');p=Page();p.feed(text)
  assert p.lang==lang and p.h1==1
  assert len(p.ids)==len(set(p.ids))
+ assert 'projects' in p.ids and '#projects' in p.refs
+ assert sum(ref.split('#',1)[0].endswith('assets/project-art.svg') for ref in p.refs)==6
  assert len(p.canonical)==1 and set(p.alternates)=={'en','ru','x-default'}
  assert 'Vladimir Latypov' in text and 'Владимир Латыпов' in text
  assert 'mailto:donrumata03@gmail.com' in text and 'tel:+79995163856' in text
@@ -72,6 +75,8 @@ for filename,lang in [('index.html','en'),('ru/index.html','ru')]:
   target=ROOT/u.path.lstrip('/') if u.path.startswith('/') else file.parent/unquote(u.path)
   if target.is_dir():target=target/'index.html'
   assert target.exists(),f'{filename}: missing {ref}'
+  if target.name=='project-art.svg':
+   assert u.fragment in ART_IDS,f'{filename}: missing SVG symbol {ref}'
  print('PASS',filename,'languages, metadata, local links and contacts')
 cv=(ROOT/'assets/vladimir-latypov-cv.pdf').read_bytes()
 assert cv.startswith(b'%PDF-')

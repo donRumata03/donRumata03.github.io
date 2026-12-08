@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Original, intentionally schematic cover art; not research plots. -->
+  <symbol id="golem" viewBox="0 0 640 300">
+    <rect width="640" height="300" fill="var(--art-bg,#eee1cf)"/>
+    <g fill="none" stroke="var(--art-line,#b6a18b)" opacity=".55" stroke-width="1">
+      <path d="M56 52H584M56 100H584M56 150H584M56 200H584M56 248H584"/>
+      <path d="M104 32V268M212 32V268M320 32V268M428 32V268M536 32V268"/>
+    </g>
+    <g fill="none" stroke="var(--art-ink,#674d3a)" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M121 151C170 151 166 75 216 75M121 151C169 151 169 225 216 225M121 151H315M216 75C264 75 267 151 315 151M216 225C267 225 267 151 315 151M315 151C366 151 366 75 422 75M315 151C366 151 366 225 422 225M422 75C475 75 475 151 526 151M422 225C475 225 475 151 526 151"/>
+    </g>
+    <g fill="var(--art-surface,#fbf3e7)" stroke="var(--art-ink,#674d3a)" stroke-width="2.5">
+      <rect x="83" y="130" width="38" height="42" rx="8"/><circle cx="216" cy="75" r="20"/><circle cx="216" cy="225" r="20"/>
+      <rect x="291" y="127" width="48" height="48" rx="12"/><circle cx="422" cy="75" r="20"/><circle cx="422" cy="225" r="20"/><rect x="526" y="129" width="36" height="44" rx="8"/>
+    </g>
+    <g fill="none" stroke="var(--art-accent,#ad6044)" stroke-width="3.5" stroke-linecap="round">
+      <path d="M102 142v18m-9-9h18M207 75h18M315 138v26m-13-13h26M414 75h16M414 225h16M536 151l7 7 11-15"/>
+      <path stroke-dasharray="4 7" d="M244 58C306 16 373 16 401 55M244 243C305 282 371 282 401 245"/>
+    </g>
+  </symbol>
+  <symbol id="topology" viewBox="0 0 640 300">
+    <rect width="640" height="300" fill="var(--art-bg,#e9e9da)"/>
+    <circle cx="197" cy="149" r="93" fill="var(--art-surface,#f7f5ea)" stroke="var(--art-line,#b2b6a0)" stroke-width="1.5"/>
+    <g fill="none" stroke="var(--art-accent,#7d8f62)" stroke-width="2.2">
+      <path d="M197 72L243 88 272 126 271 176 243 213 193 225 143 207 119 167 122 120 152 84Z"/>
+      <path opacity=".6" stroke-dasharray="5 6" d="M197 72L272 126 243 213 143 207 122 120Z"/>
+      <path opacity=".4" d="M197 72L271 176M119 167L243 88M152 84L193 225"/>
+    </g>
+    <g fill="var(--art-ink,#58604b)">
+      <circle cx="197" cy="72" r="6"/><circle cx="243" cy="88" r="6"/><circle cx="272" cy="126" r="6"/><circle cx="271" cy="176" r="6"/><circle cx="243" cy="213" r="6"/><circle cx="193" cy="225" r="6"/><circle cx="143" cy="207" r="6"/><circle cx="119" cy="167" r="6"/><circle cx="122" cy="120" r="6"/><circle cx="152" cy="84" r="6"/>
+    </g>
+    <path d="M327 55V245" stroke="var(--art-line,#b2b6a0)" stroke-dasharray="4 7"/>
+    <g stroke="var(--art-line,#b2b6a0)" stroke-width="1"><path d="M366 243H576M377 64V243M426 64V243M475 64V243M524 64V243M573 64V243"/></g>
+    <g stroke-linecap="round" stroke-width="7" stroke="var(--art-accent,#7d8f62)"><path d="M381 82H440M401 109H471M425 136H548M436 164H501M471 192H563"/></g>
+    <path d="M377 222H565" stroke="var(--art-ink,#58604b)" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="painter" viewBox="0 0 640 300">
+    <rect width="640" height="300" fill="var(--art-bg,#f0dfd2)"/>
+    <rect x="70" y="39" width="309" height="222" rx="5" fill="var(--art-surface,#fbefe2)" stroke="var(--art-line,#c6a194)" stroke-width="2"/>
+    <path d="M101 219C153 93 237 73 348 119M112 174C188 266 218 74 344 195M117 103C191 71 282 250 348 89" fill="none" stroke="var(--art-accent,#bd6b5b)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M101 219L153 93M348 119L237 73M112 174L188 266M348 89L282 250" stroke="var(--art-line,#c6a194)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <g fill="var(--art-ink,#714c47)"><circle cx="101" cy="219" r="4"/><circle cx="348" cy="119" r="4"/><circle cx="153" cy="93" r="4"/><circle cx="237" cy="73" r="4"/><circle cx="112" cy="174" r="4"/><circle cx="188" cy="266" r="4"/><circle cx="348" cy="89" r="4"/><circle cx="282" cy="250" r="4"/></g>
+    <g stroke="var(--art-ink,#714c47)" stroke-linecap="round" fill="none">
+      <path d="M457 230H573" stroke-width="8"/><path d="M510 230V190L556 113 487 69 424 105" stroke-width="12"/>
+    </g>
+    <g fill="var(--art-surface,#fbefe2)" stroke="var(--art-ink,#714c47)" stroke-width="3"><circle cx="510" cy="190" r="13"/><circle cx="556" cy="113" r="13"/><circle cx="487" cy="69" r="13"/></g>
+    <path d="M424 105L398 123" stroke="var(--art-accent,#bd6b5b)" stroke-width="7" stroke-linecap="round"/><path d="M398 123L378 141" stroke="var(--art-ink,#714c47)" stroke-width="2"/>
+  </symbol>
+  <symbol id="chord" viewBox="0 0 640 300">
+    <rect width="640" height="300" fill="var(--art-bg,#e9e4d7)"/>
+    <g stroke="var(--art-line,#b5aa94)" stroke-width="1" opacity=".8"><path d="M58 67H582M58 108H582M58 150H582M58 192H582M58 233H582"/></g>
+    <path d="M59 150H87L101 142 114 163 129 116 142 184 155 79 168 222 182 103 196 194 210 137 223 160 237 146 253 150 266 122 280 176 294 83 308 212 322 107 336 181 350 138 364 162 380 147 396 150" fill="none" stroke="var(--art-accent,#ae7843)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 57V243" stroke="var(--art-line,#b5aa94)" stroke-dasharray="4 6"/>
+    <g fill="none" stroke="var(--art-ink,#554d40)" stroke-width="2.5" stroke-linecap="round">
+      <path d="M444 81H560V221H444Z M467 81V221M490 81V221M514 81V221M537 81V221M444 116H560M444 151H560M444 186H560"/>
+    </g>
+    <g fill="var(--art-accent,#ae7843)"><circle cx="467" cy="100" r="9"/><circle cx="514" cy="135" r="9"/><circle cx="537" cy="135" r="9"/><circle cx="490" cy="170" r="9"/></g>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 640 300">
+    <rect width="640" height="300" fill="var(--art-bg,#e5e9e2)"/>
+    <g fill="var(--art-surface,#f4f6ed)" stroke="var(--art-ink,#455e55)" stroke-width="2">
+      <rect x="62" y="66" width="185" height="172" rx="9"/>
+      <rect x="397" y="66" width="181" height="172" rx="9"/>
+    </g>
+    <g stroke="var(--art-line,#a1b5a9)" stroke-width="1.5"><path d="M63 104H247M397 104H578M63 137H247M63 170H247M63 203H247M99 104V238M439 104V238M484 104V238M530 104V238M397 137H578M397 170H578M397 203H578"/></g>
+    <g fill="none" stroke="var(--art-ink,#455e55)" stroke-linecap="round" stroke-width="4">
+      <path d="M80 86H151M115 121H198M115 154H214M115 187H175M115 220H204M414 85H491"/>
+    </g>
+    <g stroke="var(--art-accent,#759785)" stroke-width="2.5" fill="none"><path d="M75 119l5 5 10-10M75 152l5 5 10-10M75 185l5 5 10-10M75 218l5 5 10-10"/><path d="M258 139C309 139 311 111 363 111H381M371 101l10 10-10 10M258 165C309 165 311 194 363 194H381M371 184l10 10-10 10"/></g>
+    <g fill="var(--art-accent,#759785)"><rect x="444" y="143" width="36" height="19" rx="4"/><rect x="489" y="176" width="36" height="19" rx="4"/><rect x="536" y="209" width="36" height="19" rx="4"/></g>
+  </symbol>
+  <symbol id="network" viewBox="0 0 640 300">
+    <rect width="640" height="300" fill="var(--art-bg,#e6e3ea)"/>
+    <g fill="none" stroke="var(--art-line,#b3a5bf)" opacity=".8" stroke-width="1"><circle cx="320" cy="150" r="62"/><circle cx="320" cy="150" r="101"/><ellipse cx="320" cy="150" rx="52" ry="101"/><path d="M219 150H421M232 104H408M232 196H408"/></g>
+    <g fill="none" stroke="var(--art-accent,#947caa)" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"><path d="M107 154C180 154 216 78 299 78S452 154 532 154M107 154C180 154 216 223 299 223S452 154 532 154"/></g>
+    <g fill="var(--art-surface,#f4eff5)" stroke="var(--art-ink,#5c536c)" stroke-width="2.5">
+      <rect x="74" y="130" width="66" height="45" rx="7"/><rect x="500" y="130" width="66" height="45" rx="7"/><circle cx="299" cy="78" r="15"/><circle cx="299" cy="223" r="15"/>
+    </g>
+    <g stroke="var(--art-ink,#5c536c)" stroke-linecap="round" stroke-width="2.5"><path d="M87 184H127M513 184H553M107 174V184M533 174V184"/></g>
+    <path d="M320 115L346 128V151C346 168 337 182 320 190C303 182 294 168 294 151V128Z" fill="var(--art-surface,#f4eff5)" stroke="var(--art-ink,#5c536c)" stroke-width="3"/>
+    <path d="M309 150L318 159L332 141" fill="none" stroke="var(--art-accent,#947caa)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
